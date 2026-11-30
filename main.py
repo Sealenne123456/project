@@ -10,20 +10,34 @@ while True:
     choice = input("Выберите действие: ")
 
     if choice == "1":
+        if not tasks:
+            print("Список пуст.")
         for i, task in enumerate(tasks, 1):
             mark = "x" if task["done"] else " "
             print(f"{i}. [{mark}] {task['title']}")
     elif choice == "2":
-        title = input("Введите задачу: ")
-        tasks.append({"title": title, "done": False})
-        print("Задача добавлена!")
+        title = input("Введите задачу: ").strip()
+        if title == "":
+            print("Ошибка: пустая задача.")
+        else:
+            tasks.append({"title": title, "done": False})
+            print("Задача добавлена!")
     elif choice == "3":
-        num = int(input("Номер задачи: ")) - 1
-        tasks[num]["done"] = True
-        print("Готово!")
+        raw = input("Номер задачи: ")
+        if raw.isdigit() and 1 <= int(raw) <= len(tasks):
+            tasks[int(raw) - 1]["done"] = True
+            print("Готово!")
+        else:
+            print("Неверный номер.")
     elif choice == "4":
-        num = int(input("Номер задачи: ")) - 1
-        tasks.pop(num)
-        print("Удалено!")
+        raw = input("Номер задачи: ")
+        if raw.isdigit() and 1 <= int(raw) <= len(tasks):
+            tasks.pop(int(raw) - 1)
+            print("Удалено!")
+        else:
+            print("Неверный номер.")
     elif choice == "5":
+        print("Выход.")
         break
+    else:
+        print("Введите число от 1 до 5.")

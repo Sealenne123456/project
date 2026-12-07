@@ -1,34 +1,18 @@
-def show_text(text):
-    print("Текст:", text)
+from tasks import add_task, clear_tasks, list_tasks
 
-def add_text(text):
-    new_part = input("Допишите текст: ")
-    if text:
-        text = text + " " + new_part
-    else:
-        text = new_part
-    print("Итоговый текст:", text)
-    return text
-
-def clear_text():
-    print("Текст очищен!")
-    return ""
-
-
-text = input("Введите текст: ")
+tasks = []
 
 while True:
-    print("\n1 - Показать | 2 - Дописать | 3 - Очистить | 4 - Выход")
-    choice = input("Действие: ")
+    command = input('Введите команду (add / list / clear / exit): ')
 
-    if choice == "1":
-        show_text(text)
-    elif choice == "2":
-        text = add_text(text)
-    elif choice == "3":
-        text = clear_text()
-    elif choice == "4":
-        print("Завершение работы...")
+    if command == 'add':
+        text = input('Текст задачи: ')
+        add_task(tasks, text)
+    elif command == 'list':
+        list_tasks(tasks)
+    elif command == 'clear':
+        clear_tasks(tasks)
+    elif command == 'exit':
         break
     else:
-        print("Неверная команда!")
+        print('Неизвестная команда')

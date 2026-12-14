@@ -33,11 +33,11 @@ def clear_tasks(tasks):
     print('Список очищен!')
 
 def add_text(notebook, text_n):
-    notebook.append(text_n)
+    slova = text_n.split()
+    notebook.extend(slova)
 
 def list_text(notebook):
-    for text_sl in notebook:
-        print(text_sl)
+    print(' '.join(notebook))
 
 def rewrite_word(notebook, select_word, new_text):
     try:
